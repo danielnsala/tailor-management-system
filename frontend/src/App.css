@@ -189,3 +189,129 @@ form button {
     align-items: stretch;
   }
 }
+
+.order-form {
+  margin: 24px 0;
+  padding: 24px;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.order-form label {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.order-form input,
+.order-form textarea,
+.order-form select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin-top: 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.order-job-row {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.order-manager {
+  margin-top: 40px;
+  padding: 24px;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.order-manager > select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0 24px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.order-card {
+  background: white;
+  padding: 20px;
+  margin: 16px 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.order-job {
+  padding: 12px;
+  margin: 10px 0;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+
+.order-card {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  margin: 14px 0;
+  overflow: hidden;
+  background: white;
+}
+
+.order-card-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border: none;
+  background: white;
+  color: #222;
+  text-align: left;
+  cursor: pointer;
+}
+
+.order-card-header:hover {
+  background: #f5f7fa;
+}
+
+.order-card-header span:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.order-card-header small {
+  color: #666;
+}
+
+.order-card-content {
+  padding: 18px;
+  border-top: 1px solid #eee;
+}
+
+.order-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+.order-tabs button {
+  padding: 12px 16px;
+  border: none;
+  background: transparent;
+  color: #555;
+  cursor: pointer;
+}
+
+.order-tabs button[aria-pressed="true"] {
+  color: #2563eb;
+  border-bottom: 3px solid #2563eb;
+  font-weight: 600;
+}

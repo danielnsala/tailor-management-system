@@ -9,6 +9,7 @@ import CustomerList from "./components/CustomerList";
 import EditCustomerForm from "./components/EditCustomerForm";
 import { deleteCustomer } from "./api/customers";
 import MeasurementManager from "./components/MeasurementManager";
+import OrderManager from "./components/OrderManager";
 import "./App.css";
 
 
@@ -128,6 +129,11 @@ function App() {
       )}
 
       <MeasurementManager
+        customers={customers}
+        token={token}
+      />
+
+      <OrderManager
         customers={customers}
         token={token}
       />

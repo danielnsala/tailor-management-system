@@ -30,11 +30,23 @@ def create_job(
         job_create,
     )
 
+    try:
+            new_job = service.create_job(
+                order_id,
+                job_create,
+            )
+    except OrderNotEditableError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=str(exc),
+        ) from exc
+
     if new_job is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Order not found",
         )
+
 
     return new_job
 
@@ -93,6 +105,12 @@ def update_job(
     except InvalidJobPriceError as exc:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
+            detail=str(exc),
+        ) from exc
+
+    except OrderNotEditableError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
             detail=str(exc),
         ) from exc
 
