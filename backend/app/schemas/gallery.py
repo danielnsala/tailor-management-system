@@ -1,8 +1,25 @@
-from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field
+from datetime import datetime
+from typing import Annotated
+
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+)
 
 from app.models.enums import GalleryItemType
+
+
+GalleryDescription = Annotated[
+    str,
+    StringConstraints(
+        strip_whitespace=True,
+        min_length=1,
+        max_length=1000,
+    ),
+]
 
 
 class GalleryItemCreate(BaseModel):
@@ -10,13 +27,14 @@ class GalleryItemCreate(BaseModel):
         min_length=1,
         max_length=500,
     )
-    description: str
+    description: GalleryDescription
     item_type: GalleryItemType
 
 
 class GalleryItemUpdate(BaseModel):
-    image_url: str | None = None
-    description: str | None = None
+    model_config = ConfigDict(extra="forbid")
+
+    description: GalleryDescription | None = None
     item_type: GalleryItemType | None = None
 
 

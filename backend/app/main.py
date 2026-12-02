@@ -6,6 +6,7 @@ from app.routers.payments import router as payments_router
 from app.routers.jobs import router as jobs_router
 from app.routers.gallery import router as gallery_router
 from app.routers.auth import router as auth_router
+from app.routers import gallery_uploads
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(
@@ -29,3 +30,4 @@ app.include_router(payments_router)
 app.include_router(jobs_router)
 app.include_router(gallery_router)
 app.include_router(auth_router)
+app.include_router(gallery_uploads.router)

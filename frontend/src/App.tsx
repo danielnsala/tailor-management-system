@@ -10,6 +10,7 @@ import EditCustomerForm from "./components/EditCustomerForm";
 import { deleteCustomer } from "./api/customers";
 import MeasurementManager from "./components/MeasurementManager";
 import OrderManager from "./components/OrderManager";
+import GalleryManager from "./components/GalleryManager";
 import "./App.css";
 
 
@@ -135,6 +136,10 @@ function App() {
 
       <OrderManager
         customers={customers}
+        token={token}
+      />
+
+      <GalleryManager
         token={token}
       />
     </main>

@@ -14,6 +14,7 @@ class GalleryService:
     def __init__(self, db_session: Session):
         self.db_session = db_session
 
+    
     def create_gallery_item(
         self,
         gallery_create: GalleryItemCreate,
@@ -26,16 +27,23 @@ class GalleryService:
         self.db_session.add(gallery_item)
 
         try:
+            self.db_session.flush()
+            self.db_session.refresh(gallery_item)
             self.db_session.commit()
-        except IntegrityError:
+
+        except IntegrityError as exc:
             self.db_session.rollback()
+
             raise DuplicateGalleryImageError(
                 "An image with this URL already exists"
-            )
+            ) from exc
 
-        self.db_session.refresh(gallery_item)
+        except Exception:
+            self.db_session.rollback()
+            raise
 
         return gallery_item
+
 
     def get_gallery_items(self) -> list[GalleryItem]:
         return self.db_session.execute(
@@ -51,6 +59,21 @@ class GalleryService:
     ) -> GalleryItem | None:
 
         return self.db_session.get(GalleryItem, item_id)
+
+    
+    def get_gallery_item_by_image_url(
+        self,
+        image_url: str,
+    ) -> GalleryItem | None:
+
+        statement = select(GalleryItem).where(
+            GalleryItem.image_url == image_url
+        )
+
+        return self.db_session.execute(
+            statement
+        ).scalar_one_or_none()
+
 
     def update_gallery_item(
         self,
