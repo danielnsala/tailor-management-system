@@ -441,3 +441,91 @@ form button {
   font-size: 0.9rem;
   color: #666;
 }
+
+
+.dashboard-overview {
+  margin: 24px 0 32px;
+}
+
+.dashboard-overview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.dashboard-overview .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 200px), 1fr)
+  );
+  gap: 16px;
+}
+
+.dashboard-stat-card {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.dashboard-stat-card h3 {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.dashboard-stat-card p {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.order-status-breakdown {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.order-status-breakdown h3 {
+  margin-top: 0;
+}
+
+.order-status-row {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) 35px;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.order-status-track {
+  height: 12px;
+  background-color: #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.order-status-fill {
+  height: 100%;
+  border-radius: 8px;
+  transition: width 0.3s ease;
+}
+
+.order-status-row strong {
+  text-align: right;
+}
+
+@media (max-width: 480px) {
+  .order-status-row {
+    grid-template-columns: 85px minmax(0, 1fr) 25px;
+    gap: 8px;
+    font-size: 0.85rem;
+  }
+}

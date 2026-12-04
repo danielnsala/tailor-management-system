@@ -25,6 +25,7 @@ type PaymentManagerProps = {
   orderId: number;
   token: string;
   refreshKey?: number;
+  onPaymentCreated: () => void;
 };
 
 function PaymentManager({
@@ -32,6 +33,7 @@ function PaymentManager({
   orderId,
   token,
   refreshKey = 0,
+  onPaymentCreated,
 }: PaymentManagerProps) {
   const [payments, setPayments] = useState<Payment[]>([]);
   const [summary, setSummary] =
@@ -144,6 +146,7 @@ function PaymentManager({
         },
         token
       );
+      onPaymentCreated();
 
       // Refresh financial data from the backend.
       const [updatedPayments, updatedSummary] =

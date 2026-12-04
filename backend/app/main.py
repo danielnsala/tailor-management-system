@@ -7,6 +7,7 @@ from app.routers.jobs import router as jobs_router
 from app.routers.gallery import router as gallery_router
 from app.routers.auth import router as auth_router
 from app.routers import gallery_uploads
+from app.routers.dashboard import router as dashboard_router
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(
@@ -31,3 +32,4 @@ app.include_router(jobs_router)
 app.include_router(gallery_router)
 app.include_router(auth_router)
 app.include_router(gallery_uploads.router)
+app.include_router(dashboard_router)

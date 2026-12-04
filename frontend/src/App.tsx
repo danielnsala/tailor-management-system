@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import StatCard from "./components/StatCard";
+import DashboardStats from "./components/DashboardStats";
 import CustomerForm from "./components/CustomerForm";
 import LoginForm from "./components/LoginForm";
 import { getCustomers } from "./api/customers";
@@ -21,8 +21,10 @@ function App() {
   const [customerError, setCustomerError] = useState("");
   const [editingCustomer, setEditingCustomer] = useState<Customer | null>(null);
   const [deletingCustomerId, setDeletingCustomerId] =
-  useState<number | null>(null);
+    useState<number | null>(null);
   const [deleteError, setDeleteError] = useState("");
+  const [dashboardRefresh, setDashboardRefresh] =
+    useState(0);
 
   useEffect(() => {
     if (!token) return;
@@ -59,6 +61,12 @@ function App() {
     };
   }, [token]);
 
+  function refreshDashboard() {
+    setDashboardRefresh(
+      (previous) => previous + 1
+    );
+  }
+
   function handleLogout() {
     setToken(null);
     setCustomers([]);
@@ -84,12 +92,10 @@ function App() {
 
       <button onClick={handleLogout}>Logout</button>
 
-      <section className="stats-grid">
-        <StatCard title="Total Customers" value={customers.length} />
-        <StatCard title="Active Orders" value={8} />
-        <StatCard title="Pending Jobs" value={5} />
-        <StatCard title="Completed Jobs" value={16} />
-      </section>
+      <DashboardStats
+        token={token}
+        refreshKey={dashboardRefresh}
+      />
 
       {loadingCustomers && <p>Loading customers...</p>}
       {customerError && <p role="alert">{customerError}</p>}
@@ -98,13 +104,14 @@ function App() {
         token={token}
         onCustomerCreated={(newCustomer) => {
           setCustomers((previous) => [...previous, newCustomer]);
+          refreshDashboard();
         }}
       />
 
       <CustomerList
         customers={customers}
         onEdit={(customer) => { setEditingCustomer(customer); } }
-        onDelete={handleDeleteCustomer} deletingCustomerId={null}      
+        onDelete={handleDeleteCustomer} deletingCustomerId={deletingCustomerId}      
       />
       
       {deleteError && <p role="alert">{deleteError}</p>}
@@ -137,6 +144,7 @@ function App() {
       <OrderManager
         customers={customers}
         token={token}
+        onDataChanged={refreshDashboard}
       />
 
       <GalleryManager
@@ -160,6 +168,7 @@ async function handleDeleteCustomer(customer: Customer) {
 
   try {
     await deleteCustomer(customer.id, token);
+    refreshDashboard();
 
     setCustomers((previous) =>
       previous.filter((item) => item.id !== customer.id)

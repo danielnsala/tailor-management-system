@@ -16,11 +16,13 @@ import PaymentManager from "./PaymentManager";
 type OrderManagerProps = {
   customers: Customer[];
   token: string;
+  onDataChanged: () => void;
 };
 
 function OrderManager({
   customers,
   token,
+  onDataChanged,
 }: OrderManagerProps) {
   const [selectedCustomerId, setSelectedCustomerId] =
     useState<number | null>(null);
@@ -56,10 +58,11 @@ function OrderManager({
 
     try {
         await deleteOrder(
-        order.customer_id,
-        order.id,
-        token
+         order.customer_id,
+         order.id,
+         token
         );
+        onDataChanged();
 
         setOrders((previous) =>
         previous.filter(
@@ -133,100 +136,90 @@ function OrderManager({
 
   function handleOrderCreated(newOrder: Order) {
     setOrders((previous) => [newOrder, ...previous]);
+    onDataChanged();
   }
 
   function handleOrderUpdated(updatedOrder: Order) {
     setOrders((previous) =>
         previous.map((order) =>
-        order.id === updatedOrder.id
+          order.id === updatedOrder.id
             ? updatedOrder
             : order
         )
     );
+    onDataChanged();
   }
 
   
+  function refreshOrderFinancials(orderId: number) {
+    setFinancialRefresh((previous) => ({
+      ...previous,
+      [orderId]: (previous[orderId] ?? 0) + 1,
+    }));
+  }
+
   function handleJobUpdated(
     orderId: number,
     updatedJob: Job
-        ) {
+  ) {
     setOrders((previous) =>
-        previous.map((order) =>
+      previous.map((order) =>
         order.id === orderId
-            ? {
-                ...order,
-                jobs: order.jobs.map((job) =>
+          ? {
+              ...order,
+              jobs: order.jobs.map((job) =>
                 job.id === updatedJob.id
-                    ? updatedJob
-                    : job
-                ),
+                  ? updatedJob
+                  : job
+              ),
             }
-            : order
-        )
-        );
+          : order
+      )
+    );
 
-        function refreshOrderFinancials(orderId: number) {
-        setFinancialRefresh((previous) => ({
-            ...previous,
-            [orderId]: (previous[orderId] ?? 0) + 1,
-        }));
-        }
-
-        refreshOrderFinancials(orderId);
-    }
+    refreshOrderFinancials(orderId);
+    onDataChanged();
+  }
 
   function handleJobDeleted(
     orderId: number,
     jobId: number
-    ) {
+  ) {
     setOrders((previous) =>
-        previous.map((order) =>
+      previous.map((order) =>
         order.id === orderId
-            ? {
-                ...order,
-                jobs: order.jobs.filter(
+          ? {
+              ...order,
+              jobs: order.jobs.filter(
                 (job) => job.id !== jobId
-                ),
+              ),
             }
-            : order
-        )
+          : order
+      )
     );
 
-    function refreshOrderFinancials(orderId: number) {
-        setFinancialRefresh((previous) => ({
-            ...previous,
-            [orderId]: (previous[orderId] ?? 0) + 1,
-        }));
-        }
-
     refreshOrderFinancials(orderId);
-    }
+    onDataChanged();
+  }
 
   function handleJobAdded(
     orderId: number,
     newJob: Job
-    ) {
+  ) {
     setOrders((previous) =>
-        previous.map((order) =>
+      previous.map((order) =>
         order.id === orderId
-            ? {
-                ...order,
-                jobs: [...order.jobs, newJob],
+          ? {
+              ...order,
+              jobs: [...order.jobs, newJob],
             }
-            : order
-        )
+          : order
+      )
     );
 
-    function refreshOrderFinancials(orderId: number) {
-        setFinancialRefresh((previous) => ({
-            ...previous,
-            [orderId]: (previous[orderId] ?? 0) + 1,
-        }));
-        }
-
     refreshOrderFinancials(orderId);
-    }
-
+    onDataChanged();
+  }
 
 
   return (
@@ -381,6 +374,7 @@ function OrderManager({
                     refreshKey={
                       financialRefresh[order.id] ?? 0
                     }
+                    onPaymentCreated={onDataChanged}
                   />
                 )}
 
